@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Laberinto de las Verdades</title>
+</head>
+<body>
+  <h1>El Laberinto de las Verdades</h1>
+  <p id="mensaje">Estás en la casilla 1. Responde para avanzar:</p>
+  <p>Casilla actual: <span id="casilla">1</span></p>
+
+  <button onclick="verificar(1, 'Todos los triángulos tienen 3 lados', true)">Casilla 1</button>
+  <button onclick="verificar(2, 'Todos los animales vuelan', false)">Casilla 2</button>
+  <button onclick="verificar(3, 'El agua hierve a 100°C', true)">Casilla 3</button>
+  <button onclick="verificar(4, 'La tierra es plana', false)">Casilla 4</button>
+
+  <script>
+    let casilla = 1;
+    function verificar(numero, frase, esVerdadera) {
+      if(numero === casilla){ // Solo funciona si estás en la casilla correcta
+        if(esVerdadera){
+          casilla++;
+          document.getElementById("mensaje").innerText = "✅ Correcto: " + frase + ". Avanzas a la casilla " + casilla;
+        } else {
+          document.getElementById("mensaje").innerText = "❌ Incorrecto: " + frase + ". Te quedas en la casilla " + casilla;
+        }
+        document.getElementById("casilla").innerText = casilla;
+
+        if(casilla > 4){
+          document.getElementById("mensaje").innerText = "🎉 ¡Ganaste! Has salido del laberinto.";
+        }
+      } else {
+        document.getElementById("mensaje").innerText = "⚠️ No puedes saltar. Estás en la casilla " + casilla;
+      }
+    }
+  </scrpt>
+</body>
+</html>
